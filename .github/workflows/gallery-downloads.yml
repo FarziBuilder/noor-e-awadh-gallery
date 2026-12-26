@@ -1,0 +1,101 @@
+name: Assemble verified touch gallery downloads
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'FarziBuilder/noor-e-awadh-gallery' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Rebuild mobile, offline and studio archives from the previous release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: FarziBuilder/noor-e-awadh-gallery
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/$GH_REPO/releases/498823532 --jq '[.tag_name,.draft] | @tsv')" = $'v1.1\ttrue'
+          gh api repos/$GH_REPO/releases/assets/948448712 -H 'Accept: application/octet-stream' > refresh.zip
+          echo '134bdaa38410d993bcb9968f5fc4dd0bdeb509b26436005c8b2b66d8220cc9fb  refresh.zip' | sha256sum -c -
+          gh release download v1.0
+          python3 - <<'PY'
+          from copy import copy
+          from hashlib import sha256
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          from zipfile import ZipFile, ZIP_DEFLATED
+          import json
+
+          NAMES = ('Azele-Mobile.zip', 'Noor-e-Awadh.zip')
+          HTML = 'Noor-e-Awadh.html'
+          PAGE = 'Noor-e-Awadh/' + HTML
+
+
+          def digest(stream):
+              h = sha256()
+              for chunk in iter(lambda: stream.read(1048576), b''):
+                  h.update(chunk)
+              return h.hexdigest()
+
+
+          def check(valid, what):
+              if not valid:
+                  raise ValueError('Verification failed: ' + what)
+
+
+          def apply():
+              out = Path('output')
+              out.mkdir(exist_ok=True)
+              with ZipFile('refresh.zip') as delta, TemporaryDirectory(dir=out) as tmp:
+                  check(delta.testzip() is None, 'refresh.zip CRC')
+                  spec = json.loads(delta.read('manifest'))
+                  for name in NAMES:
+                      with open(name, 'rb') as f:
+                          check(digest(f) == spec[name]['base'], name + ' v1.0')
+                      rows = spec[name]['entries']
+                      target = Path(tmp) / name
+                      with ZipFile(name) as old, ZipFile(target, 'w') as new:
+                          check(len(old.infolist()) == len(rows), name + ' count')
+                          for src, (dest, expected) in zip(old.infolist(), rows):
+                              info = copy(src)
+                              info.filename = dest
+                              if dest == PAGE:
+                                  start, end = spec['payload']
+                                  html = delta.read('head') + old.read(src)[start:end] + delta.read('tail')
+                                  check(sha256(html).hexdigest() == expected, HTML)
+                                  (Path(tmp) / HTML).write_bytes(html)
+                                  new.writestr(info, html)
+                              elif expected in delta.namelist():
+                                  data = delta.read(expected)
+                                  check(sha256(data).hexdigest() == expected, dest)
+                                  new.writestr(info, data)
+                              else:
+                                  with old.open(src) as a, new.open(info, 'w') as b:
+                                      for chunk in iter(lambda: a.read(1048576), b''):
+                                          b.write(chunk)
+                      # Read each member through EOF for CRC and SHA-256. Compression
+                      # may vary between runtimes so hash the contents, not the ZIP.
+                      with ZipFile(target) as z:
+                          check(z.namelist() == [r[0] for r in rows], name + ' names')
+                          for entry, (_, expected) in zip(z.infolist(), rows):
+                              with z.open(entry) as f:
+                                  check(digest(f) == expected, entry.filename)
+                      print('Verified', name, len(rows), 'entries')
+                  for name in (*NAMES, HTML):
+                      (Path(tmp) / name).replace(out / name)
+
+
+          apply()
+          PY
+          mv Guided-Film.mp4 Guided-Film.srt Noor-e-Awadh.mp4 Noor-e-Awadh.blend output/
+          cd output
+          echo 'b9dc87b0d9f2569dae4aafa4ea3019d800f1137fe99eb2e7c003582f8a4e62e6  Guided-Film.mp4' | sha256sum -c -
+          echo '950471c20c6080f9374394d87e0d44feb4391f3d207840f816c82c3e18757807  Guided-Film.srt' | sha256sum -c -
+          echo '84a9d21307136f47dd4b8f920ceed27678f3b6bded2a41de9f97e1df90d52fe2  Noor-e-Awadh.mp4' | sha256sum -c -
+          echo '5f2af956c0f3622635ce854153cb6e85f74c40048c12fda8bcf4a1a77534aa58  Noor-e-Awadh.blend' | sha256sum -c -
+          for file in *; do
+            if ! gh release view v1.1 --json assets --jq '.assets[].name' | grep -Fxq "$file"; then
+              gh release upload v1.1 "$file"
+            fi
+          done
+          sha256sum *
