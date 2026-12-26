@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Files and films · Noor-e-Awadh</title>
+<meta name="theme-color" content="#fbf6ee">
+<meta property="og:title" content="Noor-e-Awadh · Azéle in Lucknow">
+<meta property="og:description" content="Step inside a 3D gallery of 27 Azéle jewellery designs, with a narrated tour, films and the complete Blender project.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://azele.vercel.app/court.png">
+<meta property="og:image:alt" content="Azéle in gold between two porcelain vases in the Lucknow gallery">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+
+@font-face{font-family:Noor;font-weight:500;font-style:normal;font-display:swap;src:url('assets/playfair-display-latin-500-normal.2b6607c66704d89d.woff2') format('woff2')}
+@font-face{font-family:Noor;font-weight:500;font-style:italic;font-display:swap;src:url('assets/playfair-display-latin-500-italic.c076167478cf6846.woff2') format('woff2')}
+@font-face{font-family:Manrope;font-weight:500;font-style:normal;font-display:swap;src:url('assets/lato-latin-400-normal.612aab1ff103aa14.woff2') format('woff2')}
+
+*{box-sizing:border-box}
+body{margin:0;color:#3b2a1c;background:#fbf6ee;font:16px/1.42 Manrope,Arial,sans-serif}
+a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer;border:0;padding:0;background:none}
+a:focus-visible,button:focus-visible{outline:2px solid #a07e3f;outline-offset:4px}
+svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.45;width:20px;height:20px;flex-shrink:0}
+aside{background:#3b2a1c;height:100dvh;position:fixed;width:44vw;left:0;top:0}
+picture,img{width:100%;height:100%;object-fit:cover;display:block}
+main{margin-left:44vw;padding:clamp(22px,4vh,65px) clamp(25px,5.1vw,98px) 45px;max-width:920px}
+nav,.download,button,.actions,nav a{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav button,nav a{font-size:14px;min-height:44px}
+h1,h2,strong{font-family:Noor,Georgia,serif;font-weight:500}
+h1{font-size:clamp(36px,4.5vw,75px);letter-spacing:-.05em;line-height:1.11;margin:.1em 0 .4em}
+h2{font-size:30px;letter-spacing:-.025em;margin:38px 0 15px}
+.label{font-size:12px;color:#87652d;letter-spacing:.18em;text-transform:uppercase;margin:clamp(32px,6vh,80px) 0 12px}
+.actions{justify-content:flex-start;gap:13px;margin-bottom:28px}
+.actions button{border:1px solid #b49561;justify-content:center;border-radius:2px;padding:0 17px;font-size:15px;min-height:48px}
+.actions button:first-child{background:#3b2a1c;color:#fbf6ee;border-color:#3b2a1c}
+.actions svg{width:15px}
+.download{border-top:1px solid #dfcfae;padding:18px 0;gap:16px}
+.download span{display:block}
+strong{display:block;letter-spacing:-.025em;font-size:clamp(21px,2vw,28px)}
+em{font-style:normal;font-size:16px;display:block;line-height:1.5;margin-top:7px;color:#584834}
+small{color:#835e27;font:14px Manrope,sans-serif;display:block;margin-top:5px}
+.download svg{width:22px;height:22px;color:#946f38}
+.download:hover strong,nav a:hover,nav button:hover{color:#8f6e33}
+footer{padding-top:22px;margin-top:12px;border-top:1px solid #dfcfae;font-size:14px;color:#645240}
+dialog{position:fixed;inset:0;padding:0;border:0;background:#1a120a;color:#fff;width:min(100%,52dvh);max-width:100vw;max-height:100dvh}
+dialog::backdrop{background:#160e08db}
+dialog div{display:flex;align-items:center;justify-content:space-between;padding:0 15px}
+dialog button{min-height:44px}
+video{display:block;max-height:calc(100dvh - 50px);width:100%;aspect-ratio:9/16;background:#130e0b}
+@media (max-width:780px){
+aside{height:clamp(145px,25dvh,264px);width:100%;position:relative}img{object-position:50% 53%}
+main{margin:0;padding:10px 6.15vw 34px}.label{margin:22px 0 8px}h1{font-size:clamp(33px,10vw,50px)}
+.actions{gap:9px;margin:18px 0 24px}.actions button{padding:0 9px;font-size:14px;gap:6px;flex:1;white-space:nowrap}.download{padding:16px 0}
+}
+</style>
+</head>
+<body>
+<aside><picture><source media="(max-width:780px)" srcset="court.png"><img src="front.png" alt="The Azéle entrance in the Lucknow gallery"></picture></aside>
+<main>
+<nav><a href="./">Open 3D gallery</a><button id="share"><svg viewBox="0 0 24 24"><path d="M12 14V2m-4 4 4-4 4 4M6 10H3v11h18V10h-3"/></svg><span aria-live="polite">Share gallery</span></button></nav>
+<p class="label">Azéle &nbsp; · &nbsp; Lucknow</p>
+<h1>Noor-e-Awadh</h1>
+<div class="actions">
+<button data-watch="tour"><svg viewBox="0 0 24 24"><path d="M6 3v18l15-9Z"/></svg>Watch tour</button>
+<button data-watch="trailer"><svg viewBox="0 0 24 24"><path d="M6 3v18l15-9Z"/></svg>Watch trailer</button>
+</div>
+<a class="download" href="https://github.com/FarziBuilder/noor-e-awadh-gallery/releases/download/v1.0/Noor-e-Awadh.zip" download="Noor-e-Awadh.zip"><span><strong>Complete project</strong><small>ZIP &nbsp; · &nbsp; 378.8 MB</small><em>Both scenes, source files, renders, films, audio and the interactive gallery.</em></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg></a><a class="download" href="https://github.com/FarziBuilder/noor-e-awadh-gallery/releases/download/v1.0/Noor-e-Awadh.blend" download="Noor-e-Awadh.blend"><span><strong>Editable Blender scenes</strong><small>BLEND &nbsp; · &nbsp; 37.0 MB</small><em>Portrait and widescreen scenes with packed textures and audio.</em></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg></a><a class="download" href="https://github.com/FarziBuilder/noor-e-awadh-gallery/releases/download/v1.0/Azele-Mobile.zip" download="Azele-Mobile.zip"><span><strong>Mobile website</strong><small>ZIP &nbsp; · &nbsp; 14.0 MB</small><em>Unzip and host the contents together.</em></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg></a><a class="download" href="https://github.com/FarziBuilder/noor-e-awadh-gallery/releases/download/v1.0/Noor-e-Awadh.html" download="Noor-e-Awadh.html"><span><strong>Offline gallery</strong><small>HTML &nbsp; · &nbsp; 33.7 MB</small><em>Save the file and open it in a desktop browser.</em></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg></a>
+<h2>Film downloads</h2>
+<a class="download" href="https://github.com/FarziBuilder/noor-e-awadh-gallery/releases/download/v1.0/Guided-Film.mp4" download="Guided-Film.mp4"><span><strong>Narrated tour</strong><small>MP4 · 7 min 4 sec &nbsp; · &nbsp; 213.7 MB</small></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg></a><a class="download" href="https://github.com/FarziBuilder/noor-e-awadh-gallery/releases/download/v1.0/Noor-e-Awadh.mp4" download="Noor-e-Awadh.mp4"><span><strong>Trailer</strong><small>MP4 · 30 sec &nbsp; · &nbsp; 16.8 MB</small></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg></a><a class="download" href="https://github.com/FarziBuilder/noor-e-awadh-gallery/releases/download/v1.0/Guided-Film.srt" download="Guided-Film.srt"><span><strong>English subtitles</strong><small>SRT &nbsp; · &nbsp; 9 KB</small></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg></a>
+<footer>An independent study of 27 Azéle designs. The gallery draws on the architecture of Lucknow’s Safed Baradari. Settings and hidden fittings are interpreted from catalogue views.</footer>
+</main>
+<dialog aria-label="Film player"><div><span id="filmTitle"></span><button id="close" aria-label="Close film">Close</button></div><video controls playsinline preload="none"></video></dialog>
+<script>
+const popup=document.querySelector('dialog'),film=document.querySelector('video'),share=document.querySelector('#share');
+for(const b of document.querySelectorAll('[data-watch]'))b.onclick=()=>{
+ const name=b.dataset.watch;document.querySelector('#filmTitle').textContent=name==='tour'?'Narrated tour':'Trailer';
+ film.src='films/'+name+'.mp4';
+ if(name==='tour'){const cc=document.createElement('track');cc.kind='captions';cc.label='English';cc.srclang='en';cc.src='films/guide.vtt';film.append(cc)}
+ popup.showModal();film.play().catch(()=>{})
+};
+document.querySelector('#close').onclick=()=>popup.close();
+popup.onclose=()=>{film.pause();film.removeAttribute('src');film.replaceChildren();film.load()};
+share.onclick=async()=>{
+ const url=new URL('./',location.href).href;
+ if(navigator.share){try{await navigator.share({title:'Noor-e-Awadh · Azéle',url});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(url);share.querySelector('span').textContent='Link copied';setTimeout(()=>share.querySelector('span').textContent='Share gallery',2300)}
+ catch{prompt('Copy the gallery link',url)}
+};
+</script>
+</body></html>
